@@ -1,0 +1,216 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js";
+
+const supabase = createClient(
+    "https://iydesneqflozoekwukgb.supabase.co",
+    "sb_publishable_n7DudvAH7jhXEuSrK_Q9gg_xrqtXlK"
+);
+
+const modal = document.getElementById("authModal");
+const loginBtn = document.getElementById("loginBtn");
+const signupBtn = document.getElementById("signupBtn");
+const googleBtn = document.getElementById("googleSignIn");
+const logoutBtn = document.getElementById("logoutBtn");
+const title = document.getElementById("authTitle");
+const submit = document.getElementById("authSubmit");
+const form = document.getElementById("authForm");
+const message = document.getElementById("authMessage");
+const nameInput = document.getElementById("authName");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+
+let signup = false;
+
+function updateAuthUi() {
+    title.innerText = signup ? "Create Account" : "Login";
+    submit.innerText = signup ? "Sign Up" : "Login";
+    nameInput.hidden = !signup;
+}
+
+loginBtn.addEventListener("click", () => {
+    signup = false;
+    modal.hidden = false;
+    updateAuthUi();
+});
+
+signupBtn.addEventListener("click", () => {
+    signup = true;
+    modal.hidden = false;
+    updateAuthUi();
+});
+
+document.getElementById("authClose").addEventListener("click", () => {
+    modal.hidden = true;
+});
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+
+    if (signup) {
+        const { error } = await supabase.auth.signUp({ email, password });
+        message.innerHTML = error ? error.message : "Verification email sent.";
+    } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+            message.innerHTML = error.message;
+        } else {
+            modal.hidden = true;
+            checkUser();
+        }
+    }
+});
+
+googleBtn.addEventListener("click", async () => {
+    await supabase.auth.signInWithOAuth({ provider: "google" });
+});
+
+logoutBtn.addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    checkUser();
+});
+
+async function checkUser() {
+    const { data } = await supabase.auth.getUser();
+
+    if (data.user) {
+        loginBtn.hidden = true;
+        signupBtn.hidden = true;
+        googleBtn.hidden = true;
+        logoutBtn.hidden = false;
+    } else {
+        loginBtn.hidden = false;
+        signupBtn.hidden = false;
+        googleBtn.hidden = false;
+        logoutBtn.hidden = true;
+    }
+}
+
+checkUser();
+
+const chatButton = document.getElementById("chatButton");
+const chatWindow = document.getElementById("chatWindow");
+const closeChat = document.getElementById("closeChat");
+const sendBtn = document.getElementById("sendBtn");
+const userInput = document.getElementById("userInput");
+const chatMessages = document.getElementById("chatMessages");
+
+function addMessage(text, sender = "bot") {
+    const msg = document.createElement("div");
+    msg.style.margin = "10px";
+    msg.style.padding = "10px";
+    msg.style.borderRadius = "10px";
+    msg.style.maxWidth = "80%";
+    msg.style.whiteSpace = "pre-wrap";
+
+    if (sender === "user") {
+        msg.style.background = "#0b63ce";
+        msg.style.color = "white";
+        msg.style.marginLeft = "auto";
+    } else {
+        msg.style.background = "#eeeeee";
+        msg.style.color = "#222";
+    }
+
+    msg.innerText = text;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getBotReply(userMessage) {
+    const text = userMessage.toLowerCase();
+
+    if (text.includes("price") || text.includes("pricing") || text.includes("monthly") || text.includes("yearly") || text.includes("cost")) {
+        return "We offer CCTV AMC from ₹499/month, networking from ₹799/month, biometric AMC from ₹599/month, and home automation from ₹999/month. Final pricing may vary after a site visit.";
+    }
+
+    if (text.includes("install") || text.includes("installation") || text.includes("cctv")) {
+        return "We provide CCTV installation for homes, offices, shops, and warehouses. Installation starts from ₹2,999 depending on camera count and site condition.";
+    }
+
+    if (text.includes("repair")) {
+        return "We also handle CCTV repair and troubleshooting for cameras, DVRs, NVRs, and wiring issues.";
+    }
+
+    if (text.includes("network")) {
+        return "We install and maintain networking solutions for internet, Wi-Fi, switches, routers, and structured cabling.";
+    }
+
+    if (text.includes("home automation") || text.includes("automation")) {
+        return "We offer smart home automation for lighting, security, and appliance control.";
+    }
+
+    if (text.includes("bio") || text.includes("biometric")) {
+        return "We provide biometric access systems for offices and homes with reliable attendance and security features.";
+    }
+
+    if (text.includes("contact") || text.includes("number") || text.includes("call") || text.includes("whatsapp")) {
+        return "You can call us at +91 9729675800 or WhatsApp us at the same number for quick support.";
+    }
+
+    if (text.includes("book") || text.includes("appointment") || text.includes("service")) {
+        return "You can book a service through the form on this page or reach out to us directly on WhatsApp.";
+    }
+
+    return "I can help with CCTV installation, repair, AMC, networking, biometric systems, home automation, pricing, and booking. Ask me anything specific.";
+}
+
+function removeThinkingIndicator() {
+    const thinking = chatMessages.lastElementChild;
+    if (thinking && thinking.textContent === "Thinking...") {
+        thinking.remove();
+    }
+}
+
+async function botReply(userMessage) {
+    addMessage("Thinking...", "bot");
+
+    try {
+        const res = await fetch("http://localhost:3000/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userMessage })
+        });
+
+        if (!res.ok) {
+            throw new Error("Bot server unavailable");
+        }
+
+        const data = await res.json();
+        removeThinkingIndicator();
+        addMessage(data.reply || getBotReply(userMessage), "bot");
+    } catch (error) {
+        removeThinkingIndicator();
+        addMessage(getBotReply(userMessage), "bot");
+    }
+}
+
+function sendMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    userInput.value = "";
+    botReply(text);
+}
+
+chatButton.addEventListener("click", () => {
+    chatWindow.classList.remove("hidden");
+    userInput.focus();
+});
+
+closeChat.addEventListener("click", () => {
+    chatWindow.classList.add("hidden");
+});
+
+sendBtn.addEventListener("click", sendMessage);
+
+userInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+addMessage("Hi! I’m Sharma Solutions AI. I can help with CCTV, AMC, networking, home automation, biometric systems, pricing, and booking.", "bot");

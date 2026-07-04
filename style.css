@@ -1,0 +1,764 @@
+/* ===========================
+   SHARMA SOLUTIONS STYLE.CSS
+   Part 1
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#222;
+    line-height:1.6;
+}
+
+/* Header */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+    flex-wrap:wrap;
+    padding:15px 40px;
+    background:#fff;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex:1;
+    min-width:260px;
+}
+
+.logo img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #0b63ce;
+}
+
+.logo-text h1{
+    color:#0b63ce;
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo-text span{
+    color:#666;
+    font-size:13px;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+
+
+nav a{
+    text-decoration:none;
+    color:#222;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#0b63ce;
+}
+
+/* Buttons */
+
+.btn,
+.auth-buttons button{
+    background:#0b63ce;
+    color:#fff;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+    white-space:nowrap;
+}
+.auth-buttons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn:hover,
+.auth-buttons button:hover{
+    background:#084ea8;
+    transform:translateY(-2px);
+}
+
+/* Hero */
+
+.hero{
+    min-height:85vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    padding:40px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("images/cctv-bg.jpg") center/cover no-repeat;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+/* Sections */
+
+section{
+    padding:70px 6%;
+}
+
+section h2{
+    text-align:center;
+    color:#0b63ce;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+section>p{
+    text-align:center;
+    max-width:800px;
+    margin:auto auto 40px;
+    color:#555;
+}
+
+/* Grid */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* Cards */
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.35s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.18);
+}
+
+.card h3{
+    color:#0b63ce;
+    margin-bottom:15px;
+}
+
+/* Brands */
+
+#brands .grid{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+#brands img{
+    width:170px;
+    background:#fff;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+#brands img:hover{
+    transform:scale(1.05);
+}
+
+/* Pricing */
+
+#pricing{
+    background:#eef5ff;
+}
+
+#pricing .card{
+    border-top:5px solid #0b63ce;
+}
+
+#pricing strong{
+    color:#0b63ce;
+}
+
+/* Booking */
+
+#booking form{
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+#booking input,
+#booking select,
+#booking textarea{
+    width:100%;
+    margin:10px 0;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    transition:.3s;
+}
+
+#booking input:focus,
+#booking select:focus,
+#booking textarea:focus{
+    border-color:#0b63ce;
+}
+
+#booking textarea{
+    resize:vertical;
+    min-height:130px;
+}
+
+#booking button{
+    width:100%;
+    padding:15px;
+    background:#0b63ce;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:600;
+}
+
+#booking button:hover{
+    background:#084ea8;
+}
+/* ===========================
+   SHARMA SOLUTIONS STYLE.CSS
+   Part 2
+=========================== */
+
+/* ---------- About ---------- */
+
+#about{
+    text-align:center;
+}
+
+#about p{
+    max-width:900px;
+    margin:auto;
+    font-size:17px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* ---------- Google Map ---------- */
+
+iframe{
+    width:100%;
+    max-width:1000px;
+    height:420px;
+    display:block;
+    margin:30px auto;
+    border:none;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+/* ---------- Contact ---------- */
+
+#contact{
+    text-align:center;
+}
+
+#contact p{
+    margin:12px 0;
+    font-size:18px;
+}
+
+#contact .btn{
+    display:inline-block;
+    margin-top:20px;
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+    background:#0b63ce;
+    color:#fff;
+    text-align:center;
+    padding:25px;
+    font-size:16px;
+    margin-top:40px;
+}
+
+/* ---------- Login / Signup ---------- */
+
+.auth-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.auth-panel{
+    width:380px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    position:relative;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.auth-panel h2{
+    margin-bottom:20px;
+}
+
+.auth-panel input{
+    width:100%;
+    margin:10px 0;
+    padding:13px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+.auth-panel input:focus{
+    border-color:#0b63ce;
+}
+
+.auth-panel button{
+    width:100%;
+    margin-top:15px;
+    padding:13px;
+    border:none;
+    border-radius:8px;
+    background:#0b63ce;
+    color:#fff;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.auth-close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:28px;
+    cursor:pointer;
+    background:none;
+    border:none;
+}
+
+/* ---------- Chatbot ---------- */
+
+.hidden{
+    display:none !important;
+}
+
+#chatButton{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#0b63ce;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    transition:.3s;
+    z-index:9999;
+}
+
+#chatButton:hover{
+    transform:scale(1.1);
+}
+
+#chatWindow{
+    position:fixed;
+    right:25px;
+    bottom:100px;
+    width:360px;
+    height:520px;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+    z-index:9999;
+}
+
+#chatHeader{
+    background:#0b63ce;
+    color:#fff;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:600;
+}
+
+#closeChat{
+    cursor:pointer;
+    font-size:22px;
+}
+
+#chatMessages{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    background:#f7f8fc;
+}
+
+#chatInputArea{
+    display:flex;
+    padding:10px;
+    gap:10px;
+    border-top:1px solid #ddd;
+}
+
+#userInput{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+#sendBtn{
+    background:#0b63ce;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* ---------- Animations ---------- */
+
+.card,
+.btn,
+#chatButton,
+.auth-buttons button{
+    transition:all .3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.btn:hover,
+.auth-buttons button:hover{
+    transform:translateY(-2px);
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+    text-align:center;
+}
+
+.logo{
+    justify-content:center;
+}
+
+nav{
+    justify-content:center;
+}
+
+.auth-buttons{
+    justify-content:center;
+    margin-left:0;
+}
+
+}
+
+.hero{
+    min-height:70vh;
+}
+
+.hero h1{
+    font-size:30px;
+}
+
+.hero p{
+    font-size:16px;
+}
+
+.grid{
+    grid-template-columns:1fr;
+}
+
+.logo-text h1{
+    font-size:24px;
+}
+
+.logo-text span{
+    font-size:12px;
+}
+
+#chatButton{
+    width:55px;
+    height:55px;
+    font-size:24px;
+}
+
+iframe{
+    height:300px;
+}
+
+
+/* ==========================================
+   PREMIUM EFFECTS
+========================================== */
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#eef2f7;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#0b63ce;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#084ea8;
+}
+
+/* Selection */
+
+::selection{
+    background:#0b63ce;
+    color:#fff;
+}
+
+/* Section Animation */
+
+section{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+
+from{
+    opacity:0;
+    transform:translateY(40px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+/* Service Icons */
+
+.card{
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:5px;
+
+background:#0b63ce;
+
+transform:scaleX(0);
+
+transition:.4s;
+
+}
+
+.card:hover::before{
+
+transform:scaleX(1);
+
+}
+
+/* Hero Button */
+
+.hero .btn{
+    font-size:18px;
+    padding:15px 35px;
+    border-radius:50px;
+}
+
+/* Contact */
+
+#contact p{
+    font-weight:500;
+}
+
+/* Footer */
+
+footer{
+    letter-spacing:1px;
+}
+
+/* Smooth Images */
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* Input Hover */
+
+input:hover,
+textarea:hover,
+select:hover{
+
+border-color:#0b63ce;
+
+}
+
+/* Focus */
+
+input:focus,
+textarea:focus,
+select:focus{
+
+box-shadow:0 0 10px rgba(11,99,206,.25);
+
+}
+
+/* Pricing Cards */
+
+#pricing .card{
+
+transition:.4s;
+
+}
+
+#pricing .card:hover{
+
+background:#0b63ce;
+
+color:#fff;
+
+}
+
+#pricing .card:hover h3,
+#pricing .card:hover strong{
+
+color:#fff;
+
+}
+
+/* Brand Images */
+
+#brands img:hover{
+
+transform:scale(1.08) rotate(2deg);
+
+}
+
+/* Floating Effect */
+
+@keyframes floating{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+#chatButton{
+
+animation:floating 3s infinite;
+
+}
+
+/* Hero Heading */
+
+.hero h1{
+
+text-shadow:2px 2px 12px rgba(0,0,0,.4);
+
+}
+
+.hero p{
+
+text-shadow:1px 1px 8px rgba(0,0,0,.4);
+
+}
+.auth-modal[hidden]{
+    display:none !important;
+}
+
+.auth-modal{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.6);
+    z-index:99999;
+}

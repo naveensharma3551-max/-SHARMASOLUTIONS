@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharma Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header>
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="images/logo.jpg.jpeg" alt="Sharma Solutions Logo">
+        <div class="logo-text">
+            <h1>Sharma Solutions</h1>
+            <span>CCTV • Security • Networking</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#brands">Brands</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#booking">Book Service</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Login Buttons -->
+    <div class="auth-buttons">
+        <button id="loginBtn">Login</button>
+
+        <button id="signupBtn">Sign Up</button>
+
+        <button id="googleSignIn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                 width="18"
+                 style="vertical-align:middle;margin-right:6px;">
+            Continue with Google
+        </button>
+
+        <button id="logoutBtn" hidden>Logout</button>
+    </div>
+
+</header>
+
+<!-- Login / Signup Modal -->
+<div class="auth-modal" id="authModal" hidden>
+
+    <div class="auth-panel">
+
+        <button class="auth-close" id="authClose">&times;</button>
+
+        <h2 id="authTitle">Login</h2>
+
+        <form id="authForm">
+
+            <input
+                type="text"
+                id="authName"
+                placeholder="Full Name"
+                hidden>
+
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="Email"
+                required>
+
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Password"
+                required>
+
+            <button id="authSubmit">
+                Login
+            </button>
+
+        </form>
+
+        <p id="authMessage"></p>
+
+    </div>
+
+</div>
+
+<section id="home" class="hero">
+<h1>Professional CCTV & Security Solutions</h1>
+<p>CCTV • Home Automation • Networking • Biometric • Video Door Phone</p>
+<a class="btn" href="#booking">Book Service</a>
+</section>
+
+
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card"> 🎥CCTV Installation</div>
+<div class="card"> 🛠️CCTV Repair</div>
+<div class="card"> 📋AMC</div>
+<div class="card"> 🌐Networking</div>
+<div class="card"> 🏠Home Automation</div>
+<div class="card"> 🔐Biometric</div>
+</div>
+</section>
+
+<section id="expertise">
+<h2>why you should choose us</h2>
+<p>We specialize in providing comprehensive security solutions tailored to meet the unique needs of each client.</p>
+<div class="grid">
+<div class="card">Professional Installation</div>
+<div class="card">Affordable Pricing</div>
+<div class="card">24×7 Customer Support</div>
+<div class="card">Warranty Available</div>
+<div class="card">Free Site Survey</div>
+<div class="card">Fast Service</div>
+<div class="card">Genuine Products</div>
+<div class="card">Customized Solutions</div>
+<div class="card">Experienced Team</div>
+<div class="card">Latest Technology</div>
+<div class="card">Reliable Service</div>
+<div class="card">Customer Satisfaction</div>
+<div class="card">13 years + Experience</div>
+<div class="card">Trusted by Clients</div>
+<div class="card">Comprehensive Solutions</div>
+<div class="card">Innovative Approach</div>
+</div>
+</section>
+
+<section id="brands">
+<h2>Brands We Deal In</h2>
+<div class="grid">
+<img src="images/hikvision.jpg.jpg" onerror="this.style.display='none'">
+<img src="images/dahua.jp.webp" onerror="this.style.display='none'">
+<img src="images/cp plis.jpg" onerror="this.style.display='none'">
+</div>
+</section>
+ add the price for services we provide as monthly or yearly plan To add pricing for the services provided by Sharma Solutions, you can include a new section in your HTML code that outlines the monthly and yearly plans for each service. Below is an example of how you can structure this section:
+```html
+<section id="pricing">
+
+
+<center><section id="booking">
+<h2>Book Service</h2>
+<form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
+
+    <input type="hidden" name="access_key" value="cc781e34-30fd-45a1-b5fa-c3c55fe31110">
+
+    <input type="hidden" name="subject" value="New Booking Request - Sharma Solutions">
+
+    <input type="hidden" name="from_name" value="Sharma Solutions Website">
+
+    <input type="text" name="name" placeholder="Full Name" required>
+
+    <input type="email" name="email" placeholder="Email Address" required>
+
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+
+    <input type="text" name="address" placeholder="Address">
+    <input type="hidden" name="replyto" value="shyamsharma75800@gmail.com">
+<input type="hidden" name="redirect" value="https://yourwebsite.com/thankyou.html">
+
+    <select name="service" required>
+        <option value="">Select Service</option>
+        <option>CCTV Installation</option>
+        <option>CCTV Repair</option>
+        <option>Networking</option>
+        <option>Home Automation</option>
+        <option>Biometric</option>
+    </select>
+
+    <textarea name="message" placeholder="Message"></textarea>
+
+    <button type="submit">Book Service</button>
+</form>
+
+
+
+</div>
+<section id="pricing">
+    <h2>Pricing Plans</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🎥 CCTV AMC</h3>
+            <p><strong>FROM:</strong> ₹499</p>
+            
+        </div>
+
+        <div class="card">
+            <h3>🛠 CCTV Repair</h3>
+            <p><strong>Starting From:</strong> ₹499</p>
+            <p>On-site inspection included.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Networking</h3>
+            <p><strong>FROM:</strong> ₹799</p>
+             <P><STRONG>ON SITE INSPECTION</STRONG></P>
+            
+        </div>
+
+        <div class="card">
+            <h3>🏠 Home Automation</h3>
+            <p><strong>FROM:</strong> ₹999</p>
+           <P><STRONG>ON SITE INSPECTION</STRONG></P>
+        </div>
+
+        <div class="card">
+            <h3>🔐 Biometric AMC</h3>
+            <p><strong>FROM:</strong> ₹3000</p>
+           <P><STRONG>ON SITE INSPECTION</STRONG></P>
+        </div>
+
+        <div class="card">
+            <h3>🎥 CCTV Installation</h3>
+            <p><strong>Starting From:</strong> ₹2,999</p>
+            <p>Price depends on cameras and site survey.</p>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:20px;">
+        <strong>*Prices may vary after site inspection.</strong>
+    </p>
+</section>
+</section> </center>
+
+
+<section id="about">
+<h2>About Us</h2>
+<p>Sharma Solutions provides CCTV installation, repair, networking, home automation and security solutions . we provde high-quality services to our customers
+    we have a team of experienced professionals who are dedicated to providing the best possible service to our clients we provide laptop or computer accessories  like window installation  .</p>
+</section>
+
+<center><iframe
+ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3471.841576045552!2d76.60922177405939!3d29.520976643185318!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390e0700707a4747%3A0x2887ed58aa7fb278!2ssharma%20soltions!5e0!3m2!1sen!2sin!4v1782727298099!5m2!1sen!2sin" width="700" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="1000%"
+height="450"
+style="border:1px solid #000000;"
+allowfullscreen=""
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade" >
+</iframe></center>
+
+
+
+<section id="contact">
+<h2>Contact</h2>
+<p>📞 9729675800</p>
+<p>📧 shyamsharma75800@gmail.com</p>
+<p>📍 Shop No.3, Salwan Road, Assandh, Karnal, Haryana</p>
+<a class="btn" href="https://wa.me/919729675800">WhatsApp</a>
+</section>
+
+<div id="chatButton" aria-label="Open chat">💬</div>
+<div id="chatWindow" class="hidden" role="dialog" aria-label="Sharma Solutions assistant">
+    <div id="chatHeader">
+        Sharma Solutions AI
+        <span id="closeChat" aria-label="Close chat">✖</span>
+    </div>
+
+    <div id="chatMessages"></div>
+
+    <div id="chatInputArea">
+        <input type="text" id="userInput" placeholder="Ask anything..." autocomplete="off">
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+
+<footer>© 2026 Sharma Solutions</footer>
+<script type="module" src="script.js"></script>
+<div id="chatButton">💬</div>
+
+<div id="chatWindow" class="hidden">
+    <div id="chatHeader">
+        AI Assistant
+        <span id="closeChat">✖</span>
+    </div>
+
+    <div id="chatMessages"></div>
+
+    <div id="chatInputArea">
+        <input id="userInput" placeholder="Ask CCTV related question...">
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+
+
+
+</html>
